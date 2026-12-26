@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XLOOKUP vs VLOOKUP when an Excel price list has two revisions · Jobe3</title>
+<meta name="description" content="Compare exact lookups on K07, reverse the sort order and check which revision should determine the stationery quote.">
+<meta property="og:title" content="XLOOKUP vs VLOOKUP when an Excel price list has two revisions">
+<meta property="og:description" content="Compare exact lookups on K07, reverse the sort order and check which revision should determine the stationery quote.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15283c;--paper:#faf9f4;--line:#ced4d5;--red:#b23d21}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(92%,960px);margin:auto}
+header,footer,.brand,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:22px 0;border-bottom:1px solid var(--ink)}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.7px;text-decoration:none}
+.mark{width:28px;height:30px;background:#e7552f;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+.meta,small,th{font:700 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.meta{justify-content:start;color:var(--red)}
+.meta:before{content:"";width:30px;height:2px;background:currentColor}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,p,figure{margin:0}
+.hero{padding:clamp(32px,5vw,64px) 0 34px}
+h1,h2{font-family:Georgia,serif;text-wrap:balance;line-height:1.08;letter-spacing:-.035em}
+h1{font-size:clamp(36px,5.4vw,64px);margin:16px 0 20px}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:14px}
+.hero p{font-size:clamp(18px,2vw,21px);color:#405568;max-width:74ch}
+table{width:100%;table-layout:fixed;border-spacing:0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:16px 20px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:white}
+td{border-top:1px solid #e0e4e4}
+td:first-child{font-weight:700;background:#edf1f0}
+tr>*:first-child{width:26%}
+.screens,.library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:30px 0}
+img{width:100%;height:auto;display:block;border-radius:10px}
+figcaption,footer{color:#526273;font-size:14px;padding-top:12px}
+section{display:grid;grid-template-columns:12% 1fr;gap:3%;padding:32px 0;border-bottom:1px solid var(--line)}
+section small{color:var(--red);padding-top:6px}
+section p{max-width:70ch}
+aside{margin:36px 0;padding:clamp(22px,4vw,40px);background:var(--ink);border-radius:16px;color:white}
+aside .meta{color:#ffab89}
+aside p{font:24px/1.4 Georgia,serif;margin:16px 0 22px}
+aside a{display:inline-block;background:#ffd5b8;color:var(--ink);padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+aside a:hover{background:white}
+.library a{display:block;background:white;border:1px solid var(--line);border-radius:12px;text-decoration:none;padding:24px}
+.library a:hover{border-color:var(--red)}
+.library h2{margin:16px 0 0}
+footer{border:0;border-top:1px solid var(--line);margin-top:54px}
+@media(max-width:600px){body{font-size:16px}header small{font-size:10px}th,td{padding:10px 7px;font-size:13px;line-height:1.45}th{letter-spacing:0;font-size:11px}section{display:block}section h2{margin-top:8px}aside p{font-size:21px}}
+</style>
+<link rel="canonical" href="https://squareconfid.github.io/jobe3-study-notes/xlookup-vs-vlookup-066b214f/">
+</head>
+<body id="top">
+<header><a class="brand" href="../"><span class="mark"></span>Jobe3</a><small>Field notes / India</small></header>
+<main>
+<div class="hero">
+<div class="meta">Side by side</div>
+<h1>XLOOKUP vs VLOOKUP when an Excel price list has two revisions</h1>
+<p>For K07 sorted oldest first, reverse XLOOKUP returns INR 42 and exact VLOOKUP returns INR 35. Check revision order before quoting 20 files.</p>
+</div>
+<table aria-label="At a glance"><thead><tr>
+<th scope="col">Test</th><th scope="col">Reverse XLOOKUP</th><th scope="col">Exact VLOOKUP</th></tr></thead><tbody>
+<tr>
+<td>Oldest revision first</td><td>INR 42</td><td>INR 35</td></tr><tr>
+<td>Newest revision first</td><td>INR 35</td><td>INR 42</td></tr><tr>
+<td>Absent K99</td><td>Missing message</td><td>Unavailable value error</td></tr></tbody></table>
+<section><small>/ 01</small><div><h2>Read the search direction</h2><p>Put K07 in F2 and enter =XLOOKUP(F2,$B$2:$B$6,$C$2:$C$6,&quot;Missing&quot;,0,-1) in G2. The final argument starts the exact search at the bottom. Compare =VLOOKUP(F2,$B$2:$D$6,2,FALSE) in H2. It stops at the first matching code and returns the second column within the selected table that starts in column B. The price difference across 20 files is INR 140.</p></div></section>
+<section><small>/ 02</small><div><h2>Find the latest revision independently</h2><p>Sort all four columns together on a copy and watch the answers switch. Where higher revision numbers replace earlier ones, use =MAXIFS($D$2:$D$6,$B$2:$B$6,F2) to identify revision 4 for K07. Match the code and revision together to recover INR 42. Refer conflicting prices under the same revision for review before issuing a quote.</p></div></section>
+<section><small>/ 03</small><div><h2>Distinguish missing from zero</h2><p>Change F2 to K09 and check the recorded zero with the supplier. Then enter K99 to test the missing case. Substituting zero for an absent price could make an unknown item appear free. For product names located to the left of the code, use XLOOKUP or an INDEX and MATCH combination in older Excel versions.</p></div></section>
+<aside><div class="meta">Keep in mind</div><p>Confirm whether repeated codes represent different packs and check the recipient’s Excel version before sharing the workbook.</p><a href="https://jobe3.com/online-jobs/xlookup-vs-vlookup/">How the stationery revision log demonstrates search direction, missing codes and leftward lookups ↗</a></aside>
+</main>
+<footer><span>Jobe3 · Field notes</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
